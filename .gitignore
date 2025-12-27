@@ -1,0 +1,35 @@
+# ======================
+# Virtual Environments
+# ======================
+venv/
+.venv/
+env/
+
+# ======================
+# Datasets & Media
+# ======================
+sign_language_data/
+*.mp4
+*.wav
+*.avi
+
+# ======================
+# Generated / Temp Files
+# ======================
+temp/
+transcription.txt
+*.log
+
+# ======================
+# Python Cache
+# ======================
+__pycache__/
+*.pyc
+
+# ======================
+# OS / Editor junk
+# ======================
+.DS_Store
+Thumbs.db
+
+*.pdf
