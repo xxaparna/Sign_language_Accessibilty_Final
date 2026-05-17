@@ -2,26 +2,30 @@
     "manifest_version": 3,
     "name": "Sign Language Translator",
     "version": "1.0",
-    "description": "Real-time sign language translation for online videos using AI avatars.",
-    "permissions": ["scripting", "activeTab", "storage"],
-    "host_permissions": ["https://www.youtube.com/*"],
+    "description": "Real-time sign language translation for online videos using AI-powered ASL fingerspelling.",
+    "permissions": ["scripting", "activeTab", "storage", "tabs"],
+    "host_permissions": [
+        "https://www.youtube.com/*",
+        "http://127.0.0.1/*",
+        "http://localhost/*"
+    ],
     "background": {
-      "service_worker": "background.js"
+        "service_worker": "background.js"
     },
     "content_scripts": [
-      {
-        "matches": ["*://www.youtube.com/*"],
-        "js": ["content.js"],
-        "run_at": "document_idle"
-      }
+        {
+            "matches": ["*://www.youtube.com/*", "*://*/*"],
+            "js": ["content.js"],
+            "run_at": "document_idle"
+        }
     ],
     "action": {
-      "default_popup": "popup.html",
-      "default_icon": "assets/icon.png"
+        "default_popup": "popup.html",
+        "default_icon": "assets/icon.png"
     },
     "icons": {
-      "16": "assets/icon.png",
-      "48": "assets/icon.png",
-      "128": "assets/icon.png"
+        "16": "assets/icon.png",
+        "48": "assets/icon.png",
+        "128": "assets/icon.png"
     }
 }
